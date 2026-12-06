@@ -13,7 +13,7 @@ steps:
     agents:
       # First repo migrated off mac-studio-linux: this step is pure pytest/ruff
       # and needs no Apple silicon. It runs on the x86_64 ryzen agent instead.
-      queue: ryzen-linux
+      queue: linux-ci
     plugins:
       - docker#v5.13.0:
           image: "python:3.13-slim"
@@ -33,7 +33,7 @@ steps:
     depends_on:
       - build
     agents:
-      queue: ryzen-linux
+      queue: linux-ci
     env:
       SMOKE_IMAGE: notes-mcp-smoke
     commands:
@@ -78,7 +78,7 @@ steps:
       - docker_smoke
     if: build.branch == "main"
     agents:
-      queue: ryzen-linux
+      queue: linux-ci
     env:
       IMAGE: ghcr.io/nickbrett1/notes-mcp
       CACHE_REF: ghcr.io/nickbrett1/notes-mcp:buildcache
