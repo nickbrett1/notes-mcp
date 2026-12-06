@@ -33,7 +33,7 @@ steps:
     depends_on:
       - build
     agents:
-      queue: mac-studio-linux
+      queue: ryzen-linux
     env:
       SMOKE_IMAGE: notes-mcp-smoke
     commands:
@@ -78,7 +78,7 @@ steps:
       - docker_smoke
     if: build.branch == "main"
     agents:
-      queue: mac-studio-linux
+      queue: ryzen-linux
     env:
       IMAGE: ghcr.io/nickbrett1/notes-mcp
       CACHE_REF: ghcr.io/nickbrett1/notes-mcp:buildcache
